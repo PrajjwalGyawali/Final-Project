@@ -1,0 +1,810 @@
+/* ============================================================
+   style.css — Prajjwal Gyawali Portfolio
+   ============================================================ */
+
+
+/* ── 1. COLOUR VARIABLES ── */
+:root {
+  /* Light mode */
+  --bg:       #f5f0e8;   /* warm cream background */
+  --bg2:      #ece6d9;   /* slightly darker for alternate sections */
+  --txt:      #1a1208;   /* dark brown text */
+  --txt2:     #6b5e4e;   /* lighter brown text */
+  --accent:   #c8502a;   /* warm orange-red */
+  --card:     #fffdf7;   /* card background */
+  --border:   #d4c9b0;   /* borders */
+  --nav-bg:   rgba(245, 240, 232, 0.93);
+  --tag-bg:   #ede3d3;
+}
+
+[data-theme="dark"] {
+  /* Dark mode */
+  --bg:       #0e0c09;
+  --bg2:      #181410;
+  --txt:      #f0e8d8;
+  --txt2:     #a89880;
+  --accent:   #e8673a;
+  --card:     #1e1a14;
+  --border:   #2e2820;
+  --nav-bg:   rgba(14, 12, 9, 0.95);
+  --tag-bg:   #2a2418;
+}
+
+
+/* ── 2. RESET ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--txt);
+  font-size: 15px;
+  line-height: 1.7;
+  transition: background 0.5s, color 0.5s;
+}
+
+
+/* ── 3. NAVIGATION ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 60px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.5s;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.3px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--txt2);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+#theme-badge {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  padding: 4px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--tag-bg);
+  color: var(--txt2);
+}
+
+
+/* ── 4. HERO ── */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 110px 60px 70px;
+  gap: 56px;
+  background: var(--bg);
+}
+
+/* Small uppercase eyebrow text */
+.label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Decorative line before label */
+.label::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* Big name heading */
+#hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.6rem, 5vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--txt);
+  margin-bottom: 10px;
+}
+
+/* Coloured part of the name */
+#hero h1 span {
+  color: var(--accent);
+}
+
+.hero-subtitle {
+  font-size: 13px;
+  color: var(--txt2);
+  margin-bottom: 16px;
+  font-weight: 300;
+}
+
+.hero-bio {
+  font-size: 14px;
+  color: var(--txt2);
+  line-height: 1.8;
+  margin-bottom: 32px;
+  max-width: 440px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+
+/* ── 5. BUTTONS ── */
+.btn {
+  padding: 12px 26px;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.25s;
+  letter-spacing: 0.02em;
+}
+
+.btn-fill {
+  background: var(--accent);
+  color: #fff;
+  border: 2px solid var(--accent);
+}
+
+.btn-fill:hover {
+  background: transparent;
+  color: var(--accent);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--txt);
+  border: 2px solid var(--border);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.full {
+  width: 100%;
+  text-align: center;
+}
+
+
+/* ── 6. CLOCKS ── */
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.clock-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px 36px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  transition: background 0.5s;
+}
+
+.clock-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+/* The large time digits */
+.clock-time {
+  font-family: 'Space Mono', monospace;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--txt);
+  letter-spacing: -1px;
+  margin-bottom: 6px;
+}
+
+.clock-date {
+  font-size: 11px;
+  color: var(--txt2);
+}
+
+.clock-vs {
+  font-size: 11px;
+  color: var(--txt2);
+  letter-spacing: 0.1em;
+}
+
+
+/* ── 7. SECTION BASE STYLES ── */
+section {
+  padding: 90px 60px;
+}
+
+.grey {
+  background: var(--bg2);
+  transition: background 0.5s;
+}
+
+section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 900;
+  color: var(--txt);
+  margin-bottom: 44px;
+}
+
+
+/* ── 8. SKILLS SECTION ── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.skill-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px 20px 22px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.5s;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.10);
+}
+
+/* Big emoji icon at the top of each skill card */
+.skill-icon {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.skill-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--txt);
+  margin-bottom: 5px;
+}
+
+.skill-level {
+  font-size: 11px;
+  color: var(--txt2);
+  margin-bottom: 14px;
+  font-family: 'Space Mono', monospace;
+}
+
+/* Grey background behind the bar */
+.bar-bg {
+  height: 5px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+/* The coloured fill — width is set inline in HTML */
+.bar {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+  transition: width 1s ease;
+}
+
+
+/* ── 9. RESUME SECTION ── */
+.resume-box {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  max-width: 880px;
+  margin: 0 auto;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+}
+
+/* Top coloured strip */
+.resume-header {
+  background: var(--accent);
+  padding: 36px 44px 30px;
+  color: #fff;
+}
+
+.resume-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+.resume-tagline {
+  font-size: 12px;
+  opacity: 0.88;
+  font-weight: 300;
+  margin-bottom: 14px;
+}
+
+.resume-contacts {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  opacity: 0.9;
+  font-family: 'Space Mono', monospace;
+}
+
+/* Two column body */
+.resume-body {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+}
+
+.resume-sidebar {
+  background: var(--bg2);
+  padding: 28px 22px;
+  transition: background 0.5s;
+}
+
+.resume-main {
+  background: var(--card);
+  padding: 28px 36px;
+  transition: background 0.5s;
+}
+
+/* Titles inside resume like "Skills", "Experience" */
+.resume-sec-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+  margin-top: 22px;
+  margin-bottom: 10px;
+}
+
+.resume-sec-title:first-child {
+  margin-top: 0;
+}
+
+.small {
+  font-size: 12px;
+  color: var(--txt2);
+  line-height: 1.9;
+}
+
+.exp-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--txt);
+}
+
+.exp-sub {
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.resume-footer {
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid var(--border);
+  background: var(--card);
+  transition: background 0.5s;
+}
+
+
+/* ── 10. PROJECTS SECTION ── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.project-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.5s;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 44px rgba(0,0,0,0.10);
+}
+
+/* Emoji thumbnail area at the top of each project */
+.project-thumb {
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  background: linear-gradient(135deg, var(--bg2), var(--tag-bg));
+}
+
+.project-info {
+  padding: 20px 18px;
+}
+
+.project-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--txt);
+  margin-bottom: 8px;
+}
+
+.project-desc {
+  font-size: 12px;
+  color: var(--txt2);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.project-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Small rounded tag pill */
+.tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  background: var(--tag-bg);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+
+/* ── 11. CONTACT SECTION ── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 52px;
+  align-items: start;
+}
+
+.contact-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--txt);
+  margin-bottom: 12px;
+}
+
+.contact-info > p {
+  font-size: 13px;
+  color: var(--txt2);
+  margin-bottom: 28px;
+  line-height: 1.75;
+}
+
+.contact-item {
+  margin-bottom: 16px;
+}
+
+.contact-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--txt);
+  margin-bottom: 2px;
+}
+
+.contact-value {
+  font-size: 12px;
+  color: var(--txt2);
+}
+
+/* Contact form */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--txt2);
+  letter-spacing: 0.03em;
+}
+
+input,
+textarea {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--txt);
+  outline: none;
+  width: 100%;
+  transition: border-color 0.2s, background 0.5s;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--accent);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+#form-status {
+  font-size: 12px;
+  text-align: center;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+#form-status.success {
+  background: #d4edda;
+  color: #155724;
+}
+
+#form-status.error {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.form-note {
+  font-size: 11px;
+  color: var(--txt2);
+  text-align: center;
+}
+
+
+/* ── 12. FOOTER ── */
+footer {
+  background: var(--txt);
+  color: var(--bg);
+  text-align: center;
+  padding: 44px 60px;
+  font-size: 12px;
+  transition: background 0.5s, color 0.5s;
+}
+
+.footer-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.footer-copy {
+  margin-top: 8px;
+  opacity: 0.5;
+}
+
+
+/* ── 13. MOBILE ── */
+@media (max-width: 900px) {
+  nav {
+    padding: 0 20px;
+  }
+
+  #hero {
+    grid-template-columns: 1fr;
+    padding: 96px 24px 56px;
+  }
+
+  section {
+    padding: 64px 24px;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .resume-body {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    padding: 32px 24px;
+  }
+  /* ── MOBILE FIX (phones under 600px) ── */
+@media (max-width: 600px) {
+
+  /* Fix navigation */
+  nav {
+    padding: 0 16px;
+    flex-wrap: wrap;
+    height: auto;
+    gap: 6px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .nav-links {
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    order: 3;
+  }
+
+  .nav-links a {
+    font-size: 10px;
+  }
+
+  #theme-badge {
+    font-size: 9px;
+    padding: 3px 10px;
+  }
+
+  /* Fix hero section */
+  #hero {
+    padding: 130px 18px 50px;
+    gap: 32px;
+  }
+
+  #hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero-bio {
+    font-size: 13px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Fix clock cards */
+  .clock-card {
+    padding: 18px 20px;
+  }
+
+  .clock-time {
+    font-size: 2rem;
+  }
+
+  /* Fix sections padding */
+  section {
+    padding: 50px 18px;
+  }
+
+  /* Fix skills grid — 1 column on very small phones */
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Fix resume */
+  .resume-header {
+    padding: 24px 20px;
+  }
+
+  .resume-contacts {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .resume-body {
+    grid-template-columns: 1fr;
+  }
+
+  .resume-main {
+    padding: 20px 18px;
+  }
+
+  /* Fix contact form */
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Fix footer */
+  footer {
+    padding: 28px 18px;
+    font-size: 11px;
+  }
+}
+
+/* ── VERY SMALL PHONES (under 380px like older Androids) ── */
+@media (max-width: 380px) {
+  #hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .clock-time {
+    font-size: 1.6rem;
+  }
+
+  .nav-links {
+    gap: 10px;
+  }
+}
+}
